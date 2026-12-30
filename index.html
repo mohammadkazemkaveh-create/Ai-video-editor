@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<link rel="icon" href="data:,">
+<title>ادیت ویدیو با ChatGPT | پرامپت، اسکیل و راهنمای نصب</title>
+<meta name="description" content="۲۳ پرامپت آماده برای تدوین فیلم خودت، ۵۵ راهنمای اسکیل و پیوندهای نصب ابزارهای تدوین، زیرنویس و موشن‌گرافیک">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#f3f7f7;--sub:#adc1c8;--line:#293f49;--mint:#6cebc5;--sun:#ffd478;--bg:#09141c;--panel:#10212c}
+body{margin:0;background:radial-gradient(ellipse 720px 490px at 72% 0%,#10353488,transparent),var(--bg);color:var(--ink);font:16px/1.94 Vazirmatn,"Segoe UI",Tahoma,Arial,sans-serif;overflow-wrap:anywhere}
+main{width:min(1152px,92%);margin:auto;padding:20px 0 48px}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}
+.row,nav,header,.actions,.filters,.tools,.links,button,.tag,summary,.labels,.actions a{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav,header,.actions,.tools,summary{justify-content:space-between}
+nav{padding-bottom:17px;border-bottom:1px solid var(--line)}
+button,input{font:inherit;color:inherit;min-height:44px}
+button,.actions a,.links a{padding:6px 15px;justify-content:center;cursor:pointer;color:var(--ink);background:#142937;border:1px solid #304955;border-radius:11px;font-weight:600;font-size:.93rem}
+button:hover,.actions a:hover,.links a:hover{background:#1a3740;border-color:var(--mint);text-decoration:none}
+button:active{transform:translateY(1px)}
+button svg,.actions svg{width:19px;height:19px;flex-shrink:0}
+.primary,.primary:hover{color:#042722;background:var(--mint);border-color:transparent}.primary:hover{background:#a4f9df}
+h1,h2,h3,p{margin:0}
+h1{font-weight:800;font-size:clamp(1.95rem,3.8vw,3.25rem);line-height:1.58;letter-spacing:-.025em;margin:.22rem 0 .5rem}
+h1 bdi{color:var(--mint);font-family:Arial,sans-serif}
+h2{font-size:1.2rem;line-height:1.7}
+h3{font-size:1.22rem;line-height:1.7}
+p{color:#e3edf2}
+small,.dim,.note,footer{color:var(--sub);font-size:.91rem}
+.brand{font:700 1rem Arial,sans-serif;letter-spacing:.12em;gap:14px;direction:ltr}
+.brand span{color:var(--sun)}.brand svg{color:var(--sun);width:40px}
+.lead{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:center;padding:31px 0}
+.lead p{max-width:54ch;font-size:1.06rem}
+.eyebrow{font-weight:650;color:var(--sun);font-size:.94rem}
+.start{border-radius:20px;padding:21px 24px;background:linear-gradient(135deg,#16393d,#122a33);border:1px solid #2d545a}
+.start p{margin:8px 0 14px;font-size:.98rem}
+.start h2{color:var(--mint)}
+.note{display:block;line-height:1.85;margin-top:12px}
+#practice{margin-top:12px;max-width:540px}
+#practice summary{color:var(--mint);justify-content:flex-start;gap:14px;min-height:42px}
+#practice ol{padding-inline-start:22px;margin:4px 0}
+#practice li{margin-bottom:8px}
+#practice a{text-decoration:underline;text-underline-offset:4px}
+#private{padding:14px 0 0;border-top:1px solid #2f5155;margin-top:15px}
+#private summary{font-size:.95rem;color:#cef7e7}
+summary{cursor:pointer;list-style:none;gap:6px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'＋';color:var(--mint);font:21px/1.2 Arial;flex-shrink:0}
+details[open]>summary:after{content:'−'}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+input{background:#0b1b24;border:1px solid #385462;padding:8px 14px;border-radius:11px;width:100%;min-width:0}
+input::placeholder{color:#98b1bb;opacity:1}
+label{display:block;color:#d3e1e4;font-size:.91rem}
+.switch{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-bottom:20px;align-items:stretch}
+.switch button{border:none;background:none;color:var(--sub);border-bottom:3px solid transparent;border-radius:0;padding:12px 3px;font-size:1.1rem}
+.switch button[aria-pressed=true]{color:var(--mint);border-bottom-color:var(--mint)}
+.switch span{font-size:.84rem;color:inherit;background:#182b36;padding:0 9px;border-radius:9px}
+.tools{margin-bottom:14px}
+.search{position:relative;min-width:0;flex:1;max-width:595px}
+.search svg{position:absolute;right:16px;top:14px;width:20px;color:var(--sub)}
+.search input{padding-right:49px;min-height:50px}
+.filters{gap:7px;margin-bottom:14px}
+.filters button{color:var(--sub);background:none;font-weight:500;font-size:.91rem;padding:4px 14px;min-height:40px;border-radius:30px}
+.filters button[aria-pressed=true]{background:#193d3c;border-color:#397867;color:var(--mint)}
+.filters button:hover{border-color:var(--mint)}
+#context{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.94rem;margin-bottom:14px;color:var(--sub)}
+#context label{display:flex;align-items:center;gap:8px;cursor:pointer}
+input[type=checkbox]{accent-color:var(--mint);min-height:20px;height:20px;width:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article,.box{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:20px 23px 18px;border-radius:17px;border:1px solid var(--line);background:var(--panel);scroll-margin-top:24px}
+article:hover,.box[open]{border-color:#396069}
+header{gap:6px;color:var(--mint);font-size:.88rem;margin-bottom:9px}
+.time{font:700 .92rem Consolas,monospace;color:var(--sun);background:#282e2c;border-radius:8px;padding:5px 9px;display:inline-block;direction:ltr}
+.tag{font-weight:650;gap:7px}
+.tag:before{content:'';width:7px;height:7px;background:currentColor;border-radius:100%}
+code,.code{direction:ltr;unicode-bidi:isolate;font-family:Consolas,monospace;font-size:.91rem}
+.code{color:#b8d3da}
+article p,.box p{margin:8px 0 16px;flex-grow:1}
+.actions{padding-top:13px;border-top:1px solid #29404c}
+.actions a{font-size:.86rem;color:var(--mint);justify-content:start;background:none;border:0;font-weight:500;padding:6px 0}
+.actions button{min-height:41px}
+#results.install{display:flex;flex-direction:column;gap:11px}
+.box{display:block;padding:0;overflow:hidden}
+.box summary{padding:18px 23px;display:grid;grid-template-columns:minmax(190px,.48fr) 1fr 22px;gap:20px}
+.box summary strong{color:var(--mint);font-size:1.12rem}
+.box summary span{font-weight:450;color:#dae6e9}
+.inside{padding:0 23px 18px;max-width:940px}
+.links{margin:14px 0}.links a{color:var(--mint);padding:5px 13px;font-weight:500}
+.command{border:1px solid #27444f;border-radius:12px;margin:12px 0;padding:12px 15px;background:#091821}
+.command .row{justify-content:space-between}
+.command code{display:block;text-align:left;white-space:pre-wrap;line-height:1.8;font-size:.96rem;color:var(--sun);margin-top:8px}
+.box .actions{margin-top:16px}
+.guide{background:#142a32;border-radius:12px;padding:13px 18px;font-size:.93rem;margin-bottom:14px;color:#deecec}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:12px 20px;border-radius:14px;background:var(--mint);color:#0b2623;box-shadow:0 4px 24px #0007;z-index:3}
+#toast:empty,[hidden]{display:none!important}
+#empty{padding:20px 0;color:var(--sun)}
+#topper{position:fixed;bottom:14px;left:14px;border-radius:50%;padding:0;width:44px;color:var(--mint);box-shadow:0 4px 20px #0017}
+:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+#panels{scroll-margin-top:8px}
+@media(max-width:840px){
+ main{width:93%}.lead{grid-template-columns:1fr;gap:20px;padding:23px 0}
+ .lead p{max-width:none}.grid{grid-template-columns:1fr}.switch{gap:14px;justify-content:space-between}.switch button{font-size:1rem;gap:6px}
+ .box summary{grid-template-columns:1fr 22px;gap:2px}.box summary span{grid-row:2}.box summary:after{grid-row:1 /3;grid-column:2}
+}
+@media(max-width:560px){
+ body{font-size:15px}main{width:92%;padding-top:13px}nav{gap:6px;padding-bottom:12px}.brand{font-size:.76rem;gap:7px}.brand svg{width:29px}
+ nav button{font-size:.84rem;padding:4px 9px;gap:7px}
+ h1{font-size:clamp(1.55rem,7.15vw,2.18rem)}.lead p{font-size:.98rem}.lead{gap:16px;padding:19px 0}
+ .start,article{padding:16px}.box summary{padding:14px 16px}.inside{padding:0 16px 16px}.switch{gap:6px;margin-bottom:16px}.switch button{padding:8px 0;gap:4px;font-size:.93rem}.switch span{font-size:.75rem;padding:0 6px}.switch svg{display:none}
+ .tools{gap:10px}.search{flex-basis:100%}.filters{gap:6px}.filters button{padding:4px 10px;font-size:.87rem}
+ .actions{gap:6px}.actions a{font-size:.84rem}.row{gap:7px}.code{font-size:.82rem}.pair{grid-template-columns:1fr}
+}
+@media(max-width:370px){.switch span{display:none}.brand{letter-spacing:0}}
+</style></head>
+<body><main id="home">
+<nav aria-label="راهنما">
+<div class="brand row"><svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4" aria-hidden="true"><path d="M3 15v6m7-13v20m7-25v30m7-20v10m7-16v22m7-18v14m7-10v6"/></svg><b>AI LAB <span>FARSI</span></b></div>
+<button id="saveAll">دانلود متن پرامپت‌ها</button>
+</nav>
+<div class="lead">
+<div>
+<div class="eyebrow">راهنمای همراه ویدیو</div>
+<h1>تدوین ویدیو با <bdi>ChatGPT</bdi></h1>
+<p>با فیلم خودت شروع کن. یک کار انتخاب کن، پرامپتش را کپی کن و در کدکس از بخش کوتاهی که می‌خواهی تغییر کند پیش‌نمایش بگیر.</p>
+<span class="note">جست‌وجو، کپی و ذخیرهٔ متن در این صفحه آفلاین است. اجرای پرامپت در سرویس هوش مصنوعی می‌تواند سهمیه مصرف کند.</span>
+<details id="practice"><summary>تمرین ویدیو با صدای خودم</summary>
+<ol>
+<li>از صفحه یک کلیپ کوتاه بگیر که در آن یک دکمه را انتخاب می‌کنی. نام دکمه و نشانگر را در قاب نگه دار.</li>
+<li>جداگانه یک جمله را دو بار ضبط کن. بار اول بگو «حالا روی…» و مکث کن. بار دوم بگو «حالا روی دکمهٔ ذخیره می‌زنم» یا اسم دکمهٔ خودت را بگو.</li>
+<li>کپی دو فایل را در یک پوشه در کدکس باز کن. اول <a href="#p3">پرامپت انتخاب برداشت</a> را بفرست. اگر جای کلیک مشخص نبود، زمانش را بگو.</li>
+<li>بعد از دیدن پیش‌نمایش، فقط در صورت نیاز <a href="#p4">پرامپت زوم</a> را بفرست. یک‌بار با صدا کامل بودن جمله را چک کن و بار دوم بی‌صدا ببین محل کلیک پیداست یا نه.</li>
+</ol>
+<small>فایل نمونه لازم نیست. اگر فقط می‌خواهی روش را یاد بگیری، همین دو پرامپت را در صفحه بخوان.</small>
+</details>
+</div>
+<div class="start">
+<h2>اولین پیام برای فیلم من</h2>
+<p id="first"></p>
+<div class="row"><button class="primary" id="firstCopy">کپی پیام اول</button><button id="goTools">از کجا نصب کنم؟</button></div>
+<details id="private"><summary>اسم فایل‌هایم را در متن بگذار</summary>
+<div class="pair"><label>نام فیلم<input type="text" id="movie" maxlength="95" dir="auto" autocomplete="off" spellcheck="false" placeholder="video.mp4"></label><label>نام صدای جدا<input type="text" id="sound" maxlength="95" dir="auto" autocomplete="off" spellcheck="false" placeholder="audio.m4a"></label></div>
+<label class="row"><input id="one" type="checkbox">صدا روی خود ویدیو است</label>
+<small>فقط نام فایل را بنویس. صفحه فایلی بارگذاری نمی‌کند. نام‌ها در متن کپی و دانلودشده می‌آیند.</small>
+<div class="row"><button id="clearNames">پاک کردن نام‌ها</button></div>
+</details>
+</div>
+</div>
+<section id="panels" aria-label="فهرست راهنما">
+<div class="switch" role="group" aria-label="انتخاب بخش">
+<button data-mode="0" aria-pressed="true">پرامپت‌ها <span>۲۳</span></button>
+<button data-mode="1" aria-pressed="false">اسکیل‌ها <span>۵۵</span></button>
+<button data-mode="2" aria-pressed="false">نصب و دانلود</button></div>
+<div class="guide" id="explain" hidden></div>
+<div class="tools">
+<label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input id="q" type="search" autocomplete="off" aria-label="جست‌وجو در بخش انتخابی" placeholder="جست‌وجو در پرامپت‌ها"></label>
+<div class="row"><button id="download">دانلود نتایج</button><button id="reset">پاک کردن فیلتر</button></div>
+</div>
+<div class="filters" id="chips" role="group" aria-label="موضوع‌ها"></div>
+<div id="context"><span id="count" role="status"></span><label id="useSkill" hidden><input type="checkbox" id="withId">نام اسکیل نصب‌شده را به پرامپت اضافه کن</label></div>
+<div id="results" class="grid"></div>
+<div id="empty" hidden>چیزی پیدا نشد. فیلتر را پاک کن یا در بخش دیگری بگرد.</div>
+</section>
+<footer><span>برای محتوای شخصی، دسترسی برنامه و روش پردازش را پیش از ارسال بررسی کن.</span><a href="#home">بازگشت به بالا ↑</a></footer>
+<noscript>برای جست‌وجو و کپی پرامپت‌ها، جاوااسکریپت مرورگر را فعال کن.</noscript>
+</main><button id="topper" hidden aria-label="بازگشت به فهرست">↑</button><div id="toast" role="status"></div>
+<script>
+const library=[[["شروع","اولین برش با یک پیام","video-editing-router","از بخش کوتاهی از {v} و {a} شروع کن. فقط شروع‌های ناتمام و تکرارها را بردار، برداشت کامل را با تصویر هماهنگ کن و یک پیش‌نمایش ۱۰ ثانیه‌ای بده. فایل‌های اصلی را حفظ کن.","00:22"],["شروع","قبل از نصب چه چیزی کم دارم؟","video-editing-router","فقط بررسی کن برای برش و هماهنگ کردن صدا در این پوشه چه ابزارهایی آماده‌اند. در سه خط بگو چه چیزی دارم، چه چیزی کم است و ساده‌ترین راه آماده‌سازی چیست. فعلاً فایل را پردازش نکن و چیزی نصب نکن.","01:31"],["موشن","پیش‌نمایش از پروژهٔ آماده","remotion-render","در پروژهٔ آمادهٔ Remotion فقط ۵ ثانیه از صحنهٔ اصلی را با کیفیت پیش‌نمایش خروجی بگیر. اگر پروژه باز نمی‌شود، فقط نام فایل یا پیش‌نیاز گم‌شده را بگو.","03:20"],["تدوین","از دو برداشت، یکی را نگه دار","ffmpeg-skill","از دو برداشت اول در {a}، جمله‌ای را که کامل تمام شده نگه دار. آن را روی بخش مربوط در {v} بگذار. اگر نقطهٔ تطبیق مشخص نیست از من بپرس. یک نسخهٔ تازه به اسم cut-1.mp4 بده. به اصل فایل‌ها دست نزن.","04:13"],["تدوین","روی لحظهٔ کلیک زوم کن","screen-recording-demos","در نسخهٔ قبلی صدا و برش‌ها را ثابت نگه دار. وقتی منو باز می‌شود روی گزینهٔ موردنظر زوم کن تا نام دکمه و نشانگر کنار هم دیده شوند. بعد از کلیک آرام برگرد و این نسخه را جدا ذخیره کن.","04:56"],["تدوین","نمای مکمل روی گفتار","talking-head-b-roll","در {v} وقتی از تغییر پنجره حرف می‌زنم، نمای همان پنجره را از تصاویر خودم نشان بده و بعد به نمای اصلی برگرد. صدا یکسره بماند. اگر نما را نداری، فقط بگو چه چیزی ضبط کنم.","05:36"],["صدا","صدای زمینه را کمتر کن","dialogue-cleanup","از {a} یک بخش ۱۰ ثانیه‌ای با گفتار و مکث بردار. هیس یا صدای ثابت محیط را ملایم کم کن. دو نمونهٔ هم‌بلندی برای قبل و بعد بده تا آخر کلمات و نفس‌ها را مقایسه کنم.","05:48"],["صدا","موسیقی زیر صدای گوینده","audio-mixing","اگر موسیقی و گفتار دو فایل جدا هستند، موقع صحبت موسیقی را آرام کن و در مقایسهٔ قبل و بعد کاملاً ببند. بلندی صدای من تغییر نکند. فقط یک نمونهٔ ۱۰ ثانیه‌ای بساز.","06:38"],["صدا","گفتار را از موسیقی جدا کن","dialogue-cleanup","فقط روی یک کپی ۱۰ ثانیه‌ای از {a} امتحان کن. اگر ابزار جداسازی محلی آماده است، گفتار را از موسیقی جدا کن. اصل و نمونه را برای مقایسه نگه دار. اگر ابزار نداری، هیچ صدایی نفرست و فقط بگو چه کم است.","07:02"],["زیرنویس","زیرنویس فارسی روی رایانه","transcribe-local-whisper","اگر Whisper محلی و مدل چندزبانه آماده‌اند، فقط ۳۰ ثانیهٔ اول {a} را به فارسی پیاده کن. متن و فایل SRT زمان‌دار بده. جاهای نامطمئن را مشخص کن و فایل را جایی نفرست.","07:13"],["زیرنویس","ترجمه با زمان‌های قبلی","captions-subtitles","از زیرنویس فارسی که تأیید کرده‌ام، یک SRT انگلیسی جدا بساز. زمان و شمارهٔ قطعه‌ها را نگه دار. اختلاف تعداد قطعه‌های دو نسخه را بررسی کن و زیرنویس را روی تصویر نچسبان.","08:03"],["موشن","لوگو را متحرک کن","remotion-create","با لوگوی خودم در پوشهٔ پروژه یک شروع ۵ ثانیه‌ای در Remotion بساز. روی زمینهٔ تیره، نشان با نور طلایی ظاهر شود و نام کانال برای خواندن مکث کند. فایل قابل ویرایش و یک پیش‌نمایش سبک بده.","08:45"],["موشن","تیتر متحرک فارسی","remotion-markup","در یک صحنهٔ چهارثانیه‌ای، «اولین برش من» از راست وارد شود، دو ثانیه ثابت بماند و آرام محو شود. رنگ و متن را جدا و قابل ویرایش بگذار. اتصال حروف فارسی را بررسی کن.","09:09"],["موشن","مسیر روی نقشه","remotion-maps","در هفت ثانیه مسیر تهران تا شیراز را روی نقشهٔ مجاز من نشان بده. نام هر دو شهر فارسی و خوانا بماند. اگر دادهٔ نقشه وجود ندارد، پیش از دانلود از من بپرس و نقشهٔ واقعی را حدس نزن.","09:36"],["موشن","نمودار متحرک با دو عدد","chart-animation","برای یک مثال فرضی، رشد بازدید از ۲۰۰ تا ۱۲۰۰ را طی شش ثانیه با یک میلهٔ آبی و شمارنده نشان بده. هر دو به یک مقدار وصل باشند. برچسب «مثال فرضی» در تصویر بماند.","09:54"],["موشن","فقط رنگ را عوض کن","remotion-interactivity","در نمودار قبلی فقط رنگ میله را طلایی کن. عددها، زمان، نوشته و چیدمان ثابت بماند. یک فریم از هر دو نسخه در یک لحظه نشان بده تا مقایسه کنم.","10:09"],["موشن","دو نسخه را مقایسه کن","animated-infographic","مدت فایل خام و نسخهٔ تدوین‌شدهٔ من را از روی خود فایل‌ها بخوان. با دو نوار هم‌مقیاس و زمان‌های خوانا مقایسه کن. در پایان دو ثانیه مکث بگذار. اگر فایل کم است عددی نساز.","10:57"],["موشن","آزمایش HyperFrames","hyperframes-cli","بررسی کن آیا ابزار رندر HyperFrames برای این پروژه آماده است. اگر آماده است فقط سه ثانیه از یک صحنه را به‌صورت محلی خروجی بگیر. اگر تنها پیش‌نمایش مرورگر داری، همان را مشخص کن. برای نصب از من بپرس.","11:37"],["شورت","قاب عمودی بدون گم‌شدن دکمه","vertical-shorts","از {v} یک نمای عمودی ۹ به ۱۶ برای گوشی آماده کن. هنگام کلیک، نام دکمه و نشانگر کنار هم دیده شوند. برای زیرنویس در پایین تصویر جا بگذار. اول یک نمونهٔ کوتاه بده.","12:02"],["خروجی","نسخهٔ افقی و شورت","platform-export","فقط از تدوین‌های تأییدشدهٔ من خروجی بگیر. نسخهٔ افقی را Long.mp4 و عمودی را Short.mp4 بنام. زیرنویس‌های هر قاب را جدا نگه دار و پروژهٔ قابل ویرایش بده. اگر فایل هم‌نام هست نسخهٔ تازه بساز.","12:45"],["خروجی","سلیقهٔ تدوینم را ذخیره کن","video-editing-router","فقط انتخاب‌هایی را که در این پروژه تأیید کرده‌ام در یک فایل style.md خلاصه کن. ریتم، رنگ، قلم، بلندی موسیقی و مواردی را که نباید تغییر کنند بنویس. نام افراد و مسیرهای خصوصی را وارد نکن.","13:08"],["خروجی","شروع ویدیوی بعدی","video-editing-router","فایل style.md را از همین پوشه بخوان. روی ۱۰ ثانیه از {v} همان سبک را اجرا کن و فقط پیش‌نمایش بده. اگر بخشی از راهنما برای این فیلم مبهم است یک سؤال کوتاه بپرس.","13:20"],["شورت","کلیک را در شورت واضح کن","vertical-shorts","قاب عمودی {v} را روی لحظهٔ کلیک تنظیم کن. اسم دکمه و نشانگر با هم دیده شوند. یک فریم قبل و یک فریم بعد از اصلاح نشان بده تا حتی بدون صدا بتوانم نتیجه را مقایسه کنم.","00:18"]],[["طرح و ضبط","سناریوی بلند و شورت","youtube-video-director","موضوع و مخاطب ویدیوی من را بپرس. برای آموزش اصلی و شورت دو شروع مستقل پیشنهاد کن. برای هر کدام نتیجه‌ای را که مخاطب آخر کار می‌بیند در یک جمله بنویس."],["طرح و ضبط","استوری‌بورد قبل از ضبط","video-planning","سناریوی من را در چهار ردیف به استوری‌بورد تبدیل کن. زمان، جملهٔ گوینده، تصویر و کاری که باید ضبط کنم را کنار هم بگذار. فعلاً ویدیو نساز."],["طرح و ضبط","هوک اول و وسط ویدیو","youtube-hooks-fa","برای موضوع من سه شروع زیر پنج ثانیه بنویس. در هر کدام نتیجه را زود نشان بده. یک سؤال هم برای وسط درس پیشنهاد کن و بگو کجا جوابش را نشان بدهم."],["طرح و ضبط","حرکت دوربین و اندازهٔ نما","video-shotcraft","برای اولین کلیک در {v} سه نما طراحی کن. اول جای دکمه، بعد نمای نزدیک و در پایان نتیجه را نشان بده. در لحظهٔ کلیک قاب ثابت باشد."],["طرح و ضبط","چک‌لیست ضبط صفحه","screen-recording-demos","برای آموزش کار با یک منو بگو چه نماهایی ضبط کنم، کجا مکث کنم و چه وقت نام دکمه را بگویم. موارد خصوصی روی صفحه را هم برای بررسی فهرست کن."],["طرح و ضبط","انتخاب ابزار مناسب","video-editing-router","برای کار موردنظر من کوتاه‌ترین مسیر عملی را پیشنهاد بده. ابزار لازم را از اسکیل راهنما جدا کن. فقط مواردی را بگو که الان نیاز دارم."],["برش و همگام‌سازی","انتخاب و اتصال برداشت‌ها","ffmpeg-skill","در اولین دو برداشت {a}، شروع ناتمام را پیدا کن و زمان برش را پیشنهاد بده. بعد از تأیید، برداشت کامل را روی {v} بگذار و مدت خروجی را بررسی کن."],["برش و همگام‌سازی","برش دقیق یک بازه","simple-cut","اگر {v} حداقل ده ثانیه است، از ثانیهٔ دوم تا دهم را با صدای همان بخش در یک فایل تازه ذخیره کن. اگر کوتاه‌تر است فقط مدت را بگو."],["برش و همگام‌سازی","تبدیل فرمت با FFmpeg","ffmpeg-essentials","با ffprobe مدت و نوع ترک‌های {v} را گزارش کن. اگر صدا دارد فرمان تبدیل یک کپی از ۱۰ ثانیهٔ اول به WAV را برای سیستم من بده. فعلاً اجرا نکن."],["برش و همگام‌سازی","تدوین چند نسخه با MoviePy","moviepy-python-video","در یک اسکریپت کوتاه پایتون زمان شروع و پایان برش از {v} را قابل تغییر کن. اول فقط یک خروجی پنج‌ثانیه‌ای در پوشهٔ جدا بگیر."],["صدای گوینده","کاهش نویز و ایزوله کردن گفتار","dialogue-cleanup","در یک تکهٔ کوتاه از {a} تشخیص بده مشکل هیس محیط است یا ترکیب گفتار با موسیقی. ساده‌ترین روش محلی را روی کپی امتحان کن و نتیجه را کنار اصل بگذار."],["صدای گوینده","تنظیم موسیقی و گفتار","audio-mixing","از دو ترک جدا، یک نمونه با موسیقی عادی و یکی با موسیقی آرام‌تر زیر کلمات بساز. در هر دو صدای گوینده هم‌بلندی باشد."],["صدای گوینده","آماده‌سازی متن نریشن","voiceover-tts","پاراگراف اول متن من را برای خواندن روان فارسی آماده کن. مکث‌ها و تلفظ اصطلاح‌های انگلیسی را مشخص کن و زمان تقریبی خواندن را بده. صدا نساز."],["صدای گوینده","گفتار مصنوعی","speech","برای تبدیل یک جمله با صدای آماده به گفتار فارسی، پیش‌نیازها، هزینهٔ احتمالی و داده‌های ارسالی را توضیح بده. فعلاً سرویس را فراخوانی نکن."],["ویسپر و زیرنویس","ویسپر محلی و متن فارسی","transcribe-local-whisper","وجود whisper-cli یا Whisper و مدل چندزبانه را بررسی کن. اگر آماده‌اند ۲۰ ثانیهٔ اول {a} را روی همین رایانه پیاده کن و SRT فارسی بده. فایل را بارگذاری نکن."],["ویسپر و زیرنویس","پیاده‌سازی مصاحبه","transcribe","برای مصاحبهٔ دو نفره روش محلی و روش سرویس بیرونی را از نظر تشخیص گوینده و دادهٔ ارسالی در سه خط مقایسه کن. فعلاً فایلی نفرست."],["ویسپر و زیرنویس","اصلاح زمان و ترجمهٔ زیرنویس","captions-subtitles","سه جملهٔ اول زیرنویس من را با {a} مقایسه کن. املای نام‌ها و شروع و پایان جمله‌ها را اصلاح کن. ترجمهٔ انگلیسی همان بخش را با زمان یکسان جدا بده."],["موشن و نمودار","توضیح تصویری یک مفهوم","explainer-video","در ۱۰ ثانیه با یک خط زمان نشان بده چرا برش از ثانیهٔ ۲ تا ۸ شش ثانیه طول می‌کشد. برای هر نما یک جملهٔ گوینده بنویس."],["موشن و نمودار","سبک بصری موشن","motion-art-direction","برای ویدیوی من یک ترکیب رنگ، قلم فارسی و شکل حرکت پیشنهاد بده. عنوان و نمودار را با همین سبک در یک تصویر نمونه کنار هم بگذار."],["موشن و نمودار","نقد خوانایی و ریتم","motion-design-craft","در پیش‌نمایش من فقط سه ایراد مهم خوانایی روی گوشی را پیدا کن. برای هر کدام یک زمان و یک تغییر قابل آزمایش بده."],["موشن و نمودار","شتاب و توقف نرم","animation-principles","دو دایره را هم‌زمان در یک ثانیه از راست به چپ ببر. یکی سرعت ثابت داشته باشد و دیگری نزدیک مقصد آرام بگیرد. مسیر هر دو برابر باشد."],["موشن و نمودار","اینفوگرافیک مرحله‌به‌مرحله","animated-infographic","سه مرحلهٔ «انتخاب»، «برش» و «بازبینی» را از راست به چپ نمایش بده. هر دو ثانیه یکی روشن شود و در پایان هر سه خوانا باشند."],["موشن و نمودار","متحرک‌سازی نمودار","chart-animation","مدت دو فایل انتخابی من را با دو میلهٔ هم‌مقیاس مقایسه کن. عددها را از فایل‌ها بخوان و تغییر طول میله‌ها را با شمارنده هماهنگ کن."],["موشن و نمودار","معرفی مدرس در پایین تصویر","lower-thirds","یک نوار معرفی چهارثانیه‌ای با نام و نقش قابل ویرایش در پایین سمت راست بساز. جای زیرنویس و دکمه‌های آموزشی خالی بماند."],["موشن و نمودار","نمای مکمل و حفظ صدا","talking-head-b-roll","در {v} یک نقطهٔ مناسب برای نمای مکمل پیدا کن. یکی از نماهای خودم را پیشنهاد بده و زمان برگشت به تصویر اصلی را بگو. گفتار تغییر نکند."],["موشن و نمودار","نمونهٔ تعاملی با جاوااسکریپت","javascript-animation","با Canvas یک خط زمان ۱۰ ثانیه‌ای بساز. محدودهٔ انتخابی قابل تغییر باشد و مدت انتخاب نمایش داده شود. یک فایل HTML مستقل با پخش و توقف بده."],["موشن و نمودار","معرفی پروژهٔ نرم‌افزاری","repo-launch-video","با استفاده از README پروژهٔ من یک سناریوی ۲۰ ثانیه‌ای طراحی کن. یک قابلیت، یک اجرای واقعی و نتیجه را نشان بده. موارد آزمایش‌نشده را مشخص کن."],["موشن و نمودار","زمان‌بندی با کد","remotion-programmatic-video","شروع تیتر، آغاز گفتار و مدت نما را از یک فایل تنظیمات به Remotion وصل کن. با مثال پنج ثانیه و ۳۰ فریم بر ثانیه روش تبدیل زمان به فریم را نشان بده."],["موشن و نمودار","تبدیل استوری‌بورد به موشن","remotion-video","از نمای اول استوری‌بورد من در Remotion یک پیش‌نمایش چهارثانیه‌ای بساز. متن و رنگ را قابل ویرایش نگه دار. فعلاً بقیهٔ نماها را نساز."],["طراحی کاور","قلم و رنگ روی موبایل","ui-ux-pro-max","برای کاور من دو ترکیب رنگ و اندازهٔ قلم فارسی پیشنهاد بده. خوانایی را وقتی عرض تصویر ۳۲۰ پیکسل است مقایسه کن."],["طراحی کاور","پرامپت طراحی قبل و بعد","lucian-uxui-prompt","برای طراحی یک تصویر مقایسه‌ای جای دو نمونه، عنوان فارسی و رنگ تأکید را مشخص کن. همان طرح را جداگانه برای قاب افقی و عمودی توضیح بده."],["طراحی کاور","طراحی کاور ویدیو","thumbnails","از عکس مجاز خودم و یک تیتر سه‌کلمه‌ای دو طرح کاور بده. اگر عکس ندارم یک طرح حروف‌نگاری پیشنهاد کن. تیتر روی گوشی هم خوانا باشد."],["ریموشن","انتخاب راهنمای Remotion","remotion-best-practices","برای ساخت یک عنوان متحرک فارسی در Remotion فقط ابزار و راهنماهای مورد نیاز همین صحنه را مشخص کن. اگر برنامه‌ای آماده نیست بگو، چیزی نصب نکن."],["ریموشن","ساخت صحنهٔ آزمایشی","remotion-create","در پروژهٔ موجود Remotion یک صحنهٔ تازه به نام Title با اندازهٔ ۱۲۸۰ در ۷۲۰، نرخ ۳۰ فریم در ثانیه و مدت ۴ ثانیه بساز. اگر پروژه ندارم اول مراحل شروع را بگو."],["ریموشن","ورود و خروج نوشته","remotion-markup","یک عنوان فارسی چهارثانیه‌ای در Remotion بساز. یک ثانیه ورود از راست، دو ثانیه مکث و یک ثانیه خروج تدریجی باشد. متن از پس‌زمینه جدا بماند."],["ریموشن","ویرایش مستقل لایه‌ها","remotion-interactivity","در صحنهٔ عنوان من، رنگ و شروع حرکت را قابل تنظیم کن. توضیح بده چطور فقط آغاز حرکت را شش فریم عقب ببرم."],["ریموشن","بازبینی در Remotion Studio","remotion-studio","صحنهٔ انتخابی را در Remotion Studio بررسی کن. در ابتدای نما، لحظهٔ مکث و آخرین فریم خوانایی و اتصال حروف فارسی را بسنج."],["ریموشن","خروجی و فریم نمونه","remotion-render","از پروژهٔ آمادهٔ Remotion فقط چهار ثانیهٔ اول را به MP4 و فریم میانی آن را به PNG تبدیل کن. یک نام تازه انتخاب کن و مدت را کنترل کن."],["ریموشن","انتخاب اجزای آماده","remotion-elements","برای تیتر و نمودار من دو جزء مناسب از Remotion پیشنهاد بده. تغییر متن، رنگ و پشتیبانی از فارسی را توضیح بده. فعلاً چیزی اضافه نکن."],["ریموشن","زیرنویس متحرک","remotion-captions","از صدای {a} و SRT من فقط دو جمله را در Remotion پیش‌نمایش کن. کلمات را تنها در صورت وجود زمان‌بندی واژه‌به‌واژه رنگی کن. فایل اصلی تغییر نکند."],["ریموشن","نقشه و مسیر متحرک","remotion-maps","روی نقشهٔ محلی من یک مسیر پنج‌ثانیه‌ای بین دو شهر انتخابی بکش. در پایان نام هر دو شهر خوانا باشد. اگر داده موجود نیست فقط پیش‌نیازها را بگو."],["ریموشن","خواندن مشخصات رسانه","remotion-multimedia","اگر Mediabunny در پروژه آماده است، مدت و ابعاد {v} و تعداد ترک‌های آن را بخوان. یک فریم از ابتدای فیلم ذخیره کن."],["ریموشن","مراجعه به مستندات","remotion-docs","برای نسخهٔ نصب‌شدهٔ Remotion با یک مثال عددی کوتاه توضیح بده فریم محلی داخل Sequence چگونه محاسبه می‌شود. مرجع رسمی را هم بده."],["ریموشن","بررسی هماهنگی نسخه‌ها","remotion-upgrade","نسخهٔ بسته‌های Remotion پروژه‌ام را بررسی کن. اگر ناسازگاری وجود دارد روش آزمون در یک کپی را بنویس. فعلاً ارتقا نده."],["ریموشن","طراحی برنامهٔ تولید ویدیو","remotion-saas","برای برنامه‌ای که هر مخاطب یک عنوان فارسی وارد می‌کند و ویدیوی خودش را می‌گیرد، مسیر پیش‌نمایش و رندر را در پنج مرحله طراحی کن. فایل افراد جدا بماند."],["ریموشن","بررسی مجوز ریموشن","remotion-license","برای مدل استفادهٔ من فهرست پرسش‌های لازم برای بررسی شرایط مجوز Remotion و پیوند رسمی آن را بده. هیچ خرید یا تغییری در حساب انجام نده."],["هایپرفریمز","ساخت ویدیو با HTML و CSS","hyperframes","در HyperFrames یک عنوان چهارثانیه‌ای با ورود، مکث و خروج بساز. فایل صحنه را جدا نگه دار و مشخص کن پیش‌نمایش است یا واقعاً رندر شده."],["هایپرفریمز","کنترل ابزار HyperFrames","hyperframes-cli","وجود و نسخهٔ محلی HyperFrames CLI را بدون نصب بررسی کن. فقط فرمان پیش‌نمایش و رندر مناسب همان نسخه را بده. هنوز اجرا نکن."],["هایپرفریمز","انتخاب مؤلفهٔ آماده","hyperframes-registry","برای نمایش یک خط زمان، ویژگی‌های مؤلفهٔ مناسب در HyperFrames را بگو. اگر فهرست محلی داری دو گزینه را مقایسه کن. فعلاً دانلود نکن."],["هایپرفریمز","آماده کردن فایل‌های پروژه","media-use","در پروژهٔ HyperFrames من مسیر نسبی فونت و تصویر مجاز را پیدا کن. مدت {a} را بررسی کن و بگو صحنه چطور باید این فایل‌ها را بخواند."],["هایپرفریمز","انتقال صحنه بین دو موتور","remotion-to-hyperframes","یک کپی از صحنهٔ عنوان Remotion من را برای HyperFrames آماده کن. زمان‌بندی را نگه دار. اگر هر دو آماده‌اند نمای میانی را از نظر قلم و جای نوشته مقایسه کن."],["تحویل و بازبینی","شورت و قاب موبایل","vertical-shorts","از {v} یک لحظهٔ مستقل انتخاب کن و برای گوشی قاب عمودی بساز. سوژهٔ اصلی را دنبال کن و جای زیرنویس را خالی بگذار. اول فقط یک نمونهٔ ۱۰ ثانیه‌ای بده."],["تحویل و بازبینی","خروجی برای انتشار","platform-export","برای پروژهٔ من ابعاد و نرخ فریم مناسب نسخهٔ افقی و شورت را پیشنهاد بده. نام خروجی‌ها و زیرنویس‌های جدا را مشخص کن. هنوز رندر کامل نگیر."],["تحویل و بازبینی","آزمایش صفحه در مرورگر","playwright-cli","اگر Playwright آماده است صفحهٔ محلی من را در موبایل و دسکتاپ بررسی کن. کادر جست‌وجو، دکمه‌های کپی و برگشت به فهرست را امتحان کن. اطلاعاتی بارگذاری نکن."],["تحویل و بازبینی","کنترل نهایی ویدیو","video-qa","شروع، میانه و پایان خروجی‌ام را از نظر صدای بریده، خوانایی متن و هماهنگی تصویر بررسی کن. اگر نوار پیشرفت دارد، پر شدن پیوسته از راست به چپ تا آخرین فریم را چک کن. فقط زمان ایرادها را بگو."]]];
+const urls={"chat":["دانلود برنامهٔ دسکتاپ","https://chatgpt.com/download/"],"app":["راهنمای برنامه","https://learn.chatgpt.com/docs/app"],"skill":["راهنمای اسکیل در Codex","https://learn.chatgpt.com/docs/build-skills"],"open":["مخزن اسکیل‌های OpenAI","https://github.com/openai/skills"],"ff":["دانلود FFmpeg","https://ffmpeg.org/download.html"],"ffp":["راهنمای ffprobe","https://www.ffmpeg.org/ffprobe.html"],"ffskill":["اسکیل FFmpeg","https://github.com/kajisho5/ffmpeg-skill"],"wh":["راهنمای whisper.cpp","https://github.com/ggml-org/whisper.cpp"],"whr":["دانلود whisper.cpp","https://github.com/ggml-org/whisper.cpp/releases"],"model":["مدل‌های whisper.cpp","https://huggingface.co/ggerganov/whisper.cpp"],"pywh":["Whisper پایتون","https://github.com/openai/whisper"],"py":["دانلود Python","https://www.python.org/downloads/"],"node":["دانلود Node.js","https://nodejs.org/en/download"],"re":["شروع با Remotion","https://www.remotion.dev/docs"],"res":["نصب اسکیل‌های Remotion","https://www.remotion.dev/docs/agents/skills"],"rep":["مخزن اسکیل‌های Remotion","https://github.com/remotion-dev/skills"],"hy":["راهنما و نصب HyperFrames","https://github.com/heygen-com/hyperframes"],"vid":["اسکیل‌های تدوین","https://github.com/iamaanahmad/agents-video-editing-skills"],"motion":["اسکیل‌های موشن","https://github.com/iart-ai/motion-skills"],"shot":["طراحی نما","https://github.com/Vincentwei1021/video-shotcraft"],"pw":["Playwright CLI","https://github.com/microsoft/playwright-cli"],"movie":["راهنمای MoviePy","https://github.com/Zulko/moviepy"],"font":["قلم وزیرمتن","https://github.com/rastikerdar/vazirmatn"],"ui":["طراحی رابط","https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"]};
+const tools=[["شروع","ChatGPT و Codex","برای شروع با ویدیوی خودت","برنامهٔ دسکتاپ را از سایت رسمی بگیر. در Codex پوشه‌ای تازه باز کن که فقط کپی فایل‌های لازم در آن باشد. اگر فقط متن می‌خواهی، سناریو یا درخواستت را در چت بنویس. اجرای تدوین به دسترسی به فایل‌ها و ابزار نیاز دارد.","chat app skill","فقط بگو آیا به پوشهٔ پروژه دسترسی داری و ابزار برش ویدیو آماده است؟ فهرست کامل فایل‌ها را ننویس. چیزی نصب یا آپلود نکن."],["شروع","نصب یک اسکیل","از مخزن تا پروژه","اول راهنمای مخزن و فایل‌های همراه را بررسی کن. اگر روش نصب دستی را انتخاب کردی، پوشهٔ کامل اسکیل را در مسیر زیر، داخل پروژه بگذار. به‌جای skill-name نام پوشهٔ واقعی را بنویس. در Codex از فهرست اسکیل‌ها بررسی کن که آن را می‌بیند. اگر نبود، یک بار برنامه را دوباره باز کن.","skill open","آیا اسکیل موردنظر در این پروژه پیدا می‌شود؟ نام آن، کاربردش و یک پیش‌نیاز اجرای آن را در سه خط بگو. فعلاً کاری انجام نده.",["مسیر نمونه در پروژه",".agents/skills/skill-name/SKILL.md"]],["تدوین","FFmpeg + ffprobe","برش، چسباندن و بررسی فایل","در صفحهٔ دانلود، بخش مربوط به سیستم‌عاملت را باز کن. در ویندوز از پیوندهای Windows builds همان صفحه نسخهٔ آماده بگیر. در صورت نیاز پوشهٔ bin را به PATH اضافه کن. یک ترمینال تازه باز کن و دو خط زیر را جداگانه اجرا کن. هر دو باید نسخه را نشان بدهند.","ff ffp","وجود ffmpeg و ffprobe را در محیط پروژه بررسی کن. اگر آماده‌اند مدت و ابعاد فیلمم را بخوان. اگر نیستند راه نصب روی سیستم من را کوتاه بگو.",["بررسی نصب","ffmpeg -version\nffprobe -version"]],["زیرنویس","Whisper","از صدا تا زیرنویس فارسی","یک مسیر را انتخاب کن. برای whisper.cpp نسخهٔ مناسب سیستم یا راهنمای ساخت را ببین و یک مدل چندزبانهٔ سازگار مثل ggml-base.bin بگیر. مدل‌های با پسوند .en برای انگلیسی‌اند. برای مسیر Python، راهنمای خود OpenAI را دنبال کن. ابتدا روی یک جمله امتحان کن.","whr wh model pywh","فقط بررسی کن کدام نسخهٔ Whisper و کدام مدل چندزبانه روی این سیستم آماده است. اگر در دسترس بود یک جمله را با زبان فارسی به SRT تبدیل کن. فایل را جایی نفرست و پیش از دانلود مدل از من بپرس."],["موشن","Remotion","ساخت لوگو، عنوان و نمودار متحرک","ابتدا Node.js را بررسی کن. برای پروژهٔ تازه، در یک پوشهٔ خالی دستور اول را اجرا کن و مراحل ساخت را دنبال کن. اگر پروژهٔ Remotion از قبل داری، برای افزودن اسکیل‌ها فقط دستور دوم را در ریشهٔ آن اجرا کن. قبل از پذیرش نصب نام منبع را بخوان.","node re res rep","برای همین پروژه بررسی کن آیا Remotion و اسکیل‌هایش آماده‌اند. اگر آماده‌اند یک تیتر فارسی چهارثانیه‌ای پیش‌نمایش کن. اگر چیزی کم است اول فقط نام آن و منبع نصب را بگو.",["ساخت پروژهٔ تازه همراه اسکیل‌ها","npx create-video@latest --skills"],["فقط افزودن اسکیل به پروژهٔ موجود","npx remotion skills add"]],["موشن","HyperFrames","صحنهٔ ویدیویی با HTML و CSS","اگر می‌خواهی با HTML کار کنی این مسیر اختیاری را انتخاب کن. پیش‌نیازهای نسخهٔ جاری را در مخزن بررسی کن. در پوشه‌ای که پروژه‌ای با نام my-video ندارد، دستورهای زیر را به ترتیب اجرا کن. پیش‌نمایش مرورگر و خروجی MP4 را جدا بررسی کن.","hy node","آیا HyperFrames روی سیستم من آماده است؟ اگر پروژهٔ موجود دارم فقط یک نمونهٔ کوتاه را محلی پیش‌نمایش کن. بدون اجازهٔ من هیچ فایلی منتشر نکن.",["ساخت پروژه و باز کردن پیش‌نمایش","npx hyperframes init my-video\ncd my-video\nnpx hyperframes preview"]],["تدوین","اسکیل‌های تدوین و موشن","منابع جامعهٔ کاربری","این مخزن‌ها مستقل از برنامه‌های اصلی‌اند. اول README و پیش‌نیازهای هرکدام را بخوان. فقط اسکیل موردنیاز همان کار را انتخاب کن. نام بعضی راهنماهای این صفحه مخصوص استودیو است و ممکن است در مخزن عمومی نباشد. در این حالت خود پرامپت را استفاده کن.","vid ffskill motion shot","از راهنمای مخزنی که انتخاب کرده‌ام فقط اسکیل لازم برای کارم، پیش‌نیاز و روش نصب آن در همین پروژه را پیدا کن. بدون تأییدم هیچ اسکریپتی اجرا نکن."],["تکمیلی","ابزارهای اختیاری","پایتون، قلم و کنترل کیفیت","برای تدوین تکراری با کد، Python و MoviePy را ببین. برای نمایش فارسی به قلم سازگار نیاز داری. اگر صفحهٔ تعاملی می‌سازی، Playwright برای آزمایش آن به کار می‌آید. برای یک برش ساده لازم نیست این فهرست را نصب کنی.","py movie font pw ui","با توجه به خروجی که خواسته‌ام فقط ابزار ضروری را نام ببر. اگر با برنامه‌های موجود می‌شود کار را انجام داد، ابزار تازه پیشنهاد نکن."]];
+
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const I={
+ copy:'<rect x="8" y="8" width="13" height="14" rx="2"/><path d="M16 5V2H3v14h2"/>',
+ save:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
+ up:'<path d="M5 12 12 5l7 7m-7-7v16"/>'
+};
+function icon(k){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>'}
+for(const [s,k] of [['#firstCopy','copy'],['#saveAll','save'],['#download','save']])$(s).insertAdjacentHTML('afterbegin',icon(k));
+const fa=n=>(''+n).replace(/\d/g,x=>'۰۱۲۳۴۵۶۷۸۹'[x]);
+const norm=t=>t.toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[أإآ]/g,'ا').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[\s\u064b-\u065f\u200c\u200dـ$._٫:-]/g,'');
+const enc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bidi=t=>enc(t).replace(/[a-zA-Z0-9$]+(?:[._/:-][a-zA-Z0-9]+)*/g,'<bdi dir="ltr">$&</bdi>');
+let mode=0,group='همه',visible=[],timer;
+const data=[...library,tools];
+const names=['پرامپت‌های درس','راهنمای اسکیل‌ها','نصب و دانلود'];
+const heads=['prompts','skills','tools'];
+const tip=['','اسکیل، راهنمای انجام کار است. برنامه یا مدل موردنیاز را جدا بررسی کن. بعضی نام‌ها مخصوص استودیو هستند. اگر اسکیل را نصب نکرده‌ای، متن را بدون نام آن کپی کن.','فقط ابزار موردنیازت را انتخاب کن. لینک‌ها صفحهٔ منبع را در تب دیگری باز می‌کنند و این صفحه چیزی نصب نمی‌کند. فرمان‌ها را بعد از بررسی در ترمینال اجرا کن. مخزن‌های جامعهٔ کاربری را پیش از نصب بازبینی کن.'];
+const tags=['شروع دانلود کدکس چت جی پی تی','دانلود اسکیل نصب skill.md','تدوین هماهنگی همگام سازی برش بریدن نویز تغییر فرمت صدا اف اف ام پگ','ویسپر تبدیل صدا به متن کپشن srt فارسی','ریموشن اسکیل ویدیو متحرک نمودار موشن گرافیک','هایپرفریمز هایپر فریم ساخت صحنه','کاور ادیت موشن گرافیک اسکیل','پایتون فونت وزیرمتن مووی پای پلی رایت'];
+const aliases={'transcribe-local-whisper':'ویسپر زیرنویس فارسی whisper','ffmpeg-skill':'حذف تپق برش هماهنگی','dialogue-cleanup':'کاهش نویز ایزوله ایزولاسیون صدای محیط حذف صدا','vertical-shorts':'موبایل عمودی گوشی شورت','audio-mixing':'میکس موسیقی','thumbnails':'تامبنیل کاور','screen-recording-demos':'ضبط صفحه زوم کلیک','youtube-hooks-fa':'قلاب هوک'};
+const vname=()=>$('#movie').value.trim(),aname=()=>$('#sound').value.trim(),one=()=>$('#one').checked;
+function fill(s){
+ const v=vname()?'فیلم «'+vname()+'»':'فیلم من',a=one()?'صدای '+v:aname()?'فایل «'+aname()+'»':'صدای جداگانهٔ من';
+ if(one())s=s.replace('از بخش کوتاهی از {v} و {a} شروع کن.','از بخش کوتاهی از {v} با صدای خودش شروع کن.').replace('آن را روی بخش مربوط در {v} بگذار.','صدا و تصویر را با هم برش بزن.').replace('برداشت کامل را روی {v} بگذار','برداشت کامل را با تصویر هماهنگ نگه دار');
+ return s.replace(/\{([va])\}/g,(_,c)=>c==='v'?v:a)
+}
+function first(){return fill(one()?'در {v} یک شروع ناتمام را حذف کن و صدا و تصویر را با هم برش بزن. فقط ۱۰ ثانیه پیش‌نمایش بده و اصل فیلم را نگه دار. فایل را برای پردازش جایی نفرست.':'تپق‌ها و تکرارهای {a} را حذف کن و صدا را روی {v} بگذار. فقط یک نمونهٔ ۱۰ ثانیه‌ای بده. اصل فایل‌ها را نگه دار و برای پردازش جایی نفرست.')}
+function msg(row,m=mode){return m===2?row[5]:((m===1&&$('#withId').checked)?'$'+row[2]+' \n':'')+fill(row[3])}
+function flash(t){$('#toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',2800)}
+async function copy(t){
+ try{await navigator.clipboard.writeText(t)}
+ catch{
+  const tmp=document.createElement('textarea');tmp.value=t;tmp.style.cssText='position:fixed;top:0;left:0;opacity:0';tmp.readOnly=true;document.body.append(tmp);tmp.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch{}tmp.remove();
+  if(!ok){window.prompt('متن را انتخاب و کپی کن',t);return}
+ }
+ flash('کپی شد')
+}
+function jump(){ $('#panels').scrollIntoView({block:'start'}); }
+function btn(i,command=-1){return '<button data-copy="'+i+'" data-cmd="'+command+'">'+icon('copy')+(command<0?'کپی پرامپت':'کپی')+'</button>'}
+function skillId(s){return '<bdi dir="ltr" class="code">'+enc(s)+'</bdi>'}
+function card(row,i){
+ const [cat,title,id,,time]=row;
+ const badge=mode===0?'<span class="time">'+(i===22?'شورت · ':'')+time+'</span>':skillId(id);
+ const link=mode===0?'<a href="#'+id+'">راهنمای اسکیل ←</a>':'<a href="#tools" data-tool="'+toolId(id)+'">راهنمای مرتبط ←</a>';
+ return '<article id="'+(mode===1?id:'p'+i)+'"><header><span class="tag">'+cat+'</span>'+badge+'</header><h3>'+bidi(title)+'</h3><p>'+bidi(msg(row))+'</p><div class="actions">'+btn(i)+link+'</div></article>'
+}
+function toolId(id){
+ if(id==='remotion-to-hyperframes'||id.startsWith('hyperframes')||id==='media-use')return 5;
+ if(id==='remotion-video'||id==='remotion-programmatic-video')return 6;
+ if(id.startsWith('remotion-'))return 4;
+ if(id==='transcribe-local-whisper')return 3;
+ if(['ffmpeg-essentials','simple-cut','dialogue-cleanup'].includes(id))return 2;
+ if(['moviepy-python-video','ui-ux-pro-max','playwright-cli','lucian-uxui-prompt'].includes(id))return 7;
+ if(['speech','transcribe','youtube-video-director','youtube-hooks-fa'].includes(id))return 1;
+ return 6;
+}
+function external(k){const [name,href]=urls[k];return '<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+bidi(name)+' ↗</a>'}
+function setup(row,i){
+ const [,title,sub,about,refs,prompt,...commands]=row;
+ const command=commands.map(([label,cmd],n)=>'<div class="command"><div class="row"><small>'+label+'</small>'+btn(i,n)+'</div><code dir="ltr">'+enc(cmd)+'</code></div>').join('');
+ return '<details class="box" id="setup'+i+'" '+((i===0||visible.length===1)?'open':'')+'><summary><strong>'+bidi(title)+'</strong><span>'+bidi(sub)+'</span></summary><div class="inside"><p>'+bidi(about)+'</p><div class="links">'+refs.split(' ').map(external).join('')+'</div>'+command+'<div class="actions"><strong>پیام پیشنهادی برای بررسی</strong>'+btn(i)+'</div><p>'+bidi(prompt)+'</p></div></details>'
+}
+function render(){
+ const keys=$('#q').value.trim().split(/\s+/).map(norm);
+ visible=[];
+ data[mode].forEach((r,i)=>{
+ const body=norm(r.join(' ')+ ' '+(mode===2?tags[i]+' '+r[4].split(' ').map(k=>urls[k][0]).join(' '):((aliases[r[2]]||'')+' '+msg(r)+(i===22?' شورت':''))));
+ if((group==='همه'||r[0]===group)&&keys.every(k=>body.includes(k)))visible.push(i);
+ });
+ $('#results').className='grid'+(mode===2?' install':'');
+ $('#results').innerHTML=visible.map(i=>mode===2?setup(tools[i],i):card(data[mode][i],i)).join('');
+ $('#empty').hidden=!!visible.length;$('#download').disabled=!visible.length;
+ $('#count').textContent=fa(visible.length)+' از '+fa(data[mode].length)+(mode===0?' پرامپت  ·  زمان‌ها مربوط به ویدیوی اصلی و شورت‌اند':mode===1?' راهنما':' راهنمای نصب');
+ all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===group)));
+}
+function go(m,focus){
+ mode=m;group='همه';$('#q').value='';$('#q').placeholder=['جست‌وجو در پرامپت‌ها، مثلاً حذف تپق یا زوم','نام اسکیل یا کاربردش، مثلاً ویسپر','جست‌وجوی ابزار، مثلاً ریموشن'][mode];
+ $('#explain').hidden=!mode;$('#explain').textContent=tip[mode];
+ all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.mode===mode)));
+ $('#useSkill').hidden=mode!==1;
+ $('#chips').innerHTML=['همه',...new Set(data[mode].map(r=>r[0]))].map(x=>'<button data-filter="'+x+'">'+x+'</button>').join('');
+ render();if(focus)jump()
+}
+function route(){
+ const id=location.hash.slice(1);
+ if(id==='home'){window.scrollTo(0,0);return}
+ if(heads.includes(id)){go(heads.indexOf(id),true);return}
+ if(/^p([0-9]|1[0-9]|2[0-2])$/.test(id)){go(0,false);document.getElementById(id).scrollIntoView();return}
+ if(library[1].some(r=>r[2]===id)){go(1,false);document.getElementById(id).scrollIntoView();return}
+ if(/^setup[0-7]$/.test(id)){go(2,false);const el=document.getElementById(id);el.open=true;el.scrollIntoView();return}
+ go(0,false)
+}
+function sendTo(id){if(location.hash==='#'+id)route();else location.hash=id}
+function save(m,indices){
+ const txt=indices.map(i=>{
+ const r=data[m][i];if(m===2)return [r[1]+' • '+r[2],r[3],...r[4].split(' ').map(k=>urls[k].join('\n')),...r.slice(6).map(c=>c.join('\n')),r[5]].join('\n\n');
+ return (m===0?((i===22?'شورت ':'')+r[4]+'  |  '):r[2]+'  |  ')+r[1]+'\n'+msg(r,m);
+ }).join('\n\n─────────────\n\n');
+ const blob=new Blob(['\uFEFF'+names[m]+' | AI LAB FARSI\n\n'+txt+'\n'],{type:'text/plain;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Video-'+heads[m]+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+$('#saveAll').onclick=()=>save(0,library[0].map((_,i)=>i));
+$('#download').onclick=()=>save(mode,visible);
+$('#q').oninput=render;$('#withId').onchange=render;
+$('#reset').onclick=()=>{go(mode,false);$('#q').focus()};
+$('#firstCopy').onclick=()=>copy(first());$('#goTools').onclick=()=>sendTo('tools');
+$('#chips').onclick=e=>{const b=e.target.closest('[data-filter]');if(b){group=b.dataset.filter;render()}};
+$('#results').onclick=e=>{
+ const b=e.target.closest('[data-copy]'),link=e.target.closest('[data-tool]');
+ if(b){const row=data[mode][+b.dataset.copy],n=+b.dataset.cmd;copy(n<0?msg(row):row[6+n][1]);}
+ if(link){e.preventDefault();sendTo('setup'+link.dataset.tool)}
+};
+for(const b of all('[data-mode]'))b.onclick=()=>{const m=+b.dataset.mode;sendTo(heads[m])};
+function personalize(){ $('#sound').disabled=one();$('#first').textContent=first();render() }
+for(const el of all('#private input'))el.oninput=personalize;
+$('#clearNames').onclick=()=>{$('#movie').value='';$('#sound').value='';$('#one').checked=false;personalize()};
+$('#topper').onclick=jump;
+window.addEventListener('scroll',()=>$('#topper').hidden=window.scrollY<800,{passive:true});
+window.addEventListener('hashchange',route);
+$('#first').textContent=first();go(0,false);if(location.hash)route();
+</script></body></html>
